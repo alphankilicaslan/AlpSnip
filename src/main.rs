@@ -329,6 +329,7 @@ fn on_menu(id: u32) {
 
 fn run_tray() {
     log::install_crash_guard(APP_ID, APP);
+    log::set_restart_on_crash(""); // tepsi modu: çökerse PrtSc çalışmaya devam etsin diye kendini yeniden başlatır
     let Some(_guard) = single_instance::acquire(APP) else {
         let _ = single_instance::send_to_running(APP, "hello");
         return;
