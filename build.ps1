@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 if ($Version) {
     $c = Get-Content Cargo.toml -Raw -Encoding UTF8
-    $c = [regex]::Replace($c, '(?m)^version = "[^"]+"', "version = `"$Version`"", 1)
+    $c = ([regex]'(?m)^version = "[^"]+"').Replace($c, "version = `"$Version`"", 1)  # yalnizca [package] surumu
     [IO.File]::WriteAllText("$PSScriptRoot\Cargo.toml", $c, (New-Object Text.UTF8Encoding($false)))
     Write-Host "Surum: $Version"
 }
